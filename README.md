@@ -93,7 +93,8 @@ Before running implementation, the RTL was audited using static linting checks t
 | **Logic Depth & Fanout** | `321` levels / `42` routes | Max net fanout on path: `149` |
 | **Critical Loop** | `ofstage/readwriteport` → `alustage` → `ofstage/readwriteport` | LUTRAM read to ALU to LUTRAM write-back |
 
-![Vivado Timing Summary](docs/sta_timing.png)
+<img width="1253" height="276" alt="Timing Summary" src="https://github.com/user-attachments/assets/90479116-6c66-46f2-9aa1-e30c0022f0e8" />
+
 
 ### FPGA Resource Utilization
 | Resource | Used | Available (`xc7a35t`) | Utilization (%) |
