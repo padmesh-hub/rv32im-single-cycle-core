@@ -15,7 +15,7 @@ This project implements the base RV32I integer instruction set along with the **
 * **Baseline Closure:** Timing met at `105.000 ns` clock period (`+1.872 ns` WNS, $F_{\max} \approx 9.70\text{ MHz}$)
 
 ### Vivado Project Summary
-![Vivado Project Summary](docs/project_summary.png)
+<img width="1627" height="992" alt="Project Summary" src="https://github.com/user-attachments/assets/225d6729-edc6-41e2-9807-ebf670031024" />
 
 ---
 
