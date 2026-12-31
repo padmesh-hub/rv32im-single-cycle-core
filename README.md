@@ -73,7 +73,7 @@ Before running implementation, the RTL was audited using static linting checks t
   * Wide arithmetic & combinational division → Hardwired `CARRY4` chains.
 * Used a dedicated **synthesis-only debug run** with `-flatten_hierarchy none` (restoring `-flatten_hierarchy rebuilt` afterward) so module boundaries remained intact when isolating timing bottlenecks.
 
-### Step 4: Implementation & Industry-Style Static Timing Analysis (STA)
+### Step 4: Implementation & Static Timing Analysis (STA)
 * Shifted away from visually tracing 300+ gate-level cells in cluttered schematics toward **textual STA report profiling**:
   * Verified clock health (`Clock Path Skew = -0.049 ns`, `Clock Uncertainty = 0.035 ns`).
   * Audited `Logic Levels` primitive distributions, `Logic vs. Route` delay ratios, and high-fanout nets (`fo=149`).
