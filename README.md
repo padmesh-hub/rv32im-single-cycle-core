@@ -97,14 +97,8 @@ Before running implementation, the RTL was audited using static linting checks t
 
 
 ### FPGA Resource Utilization
-| Resource | Used | Available (`xc7a35t`) | Utilization (%) |
-| :--- | :---: | :---: | :---: |
-| **Slice LUTs** | `[XXXX]` | `20,800` | `[XX.X%]` |
-| **LUT as Memory (LUTRAM)** | `[XX]` | `9,600` | `[X.X%]` |
-| **Slice Registers (FF)** | `[XXX]` | `41,600` | `[X.X%]` |
-| **DSP48E1** | `[X]` | `90` | `[X.X%]` |
-| **Block RAM (BRAM)** | `[X]` | `50` | `[X.X%]` |
-| **Total On-Chip Power** | `[0.XXX W]` | — | From routed power report |
+<img width="1514" height="640" alt="image" src="https://github.com/user-attachments/assets/54c27d30-fd4a-4840-a813-85912084160a" />
+
 
 ---
 
