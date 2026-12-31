@@ -108,7 +108,7 @@ Before running implementation, the RTL was audited using static linting checks t
 
 ---
 
-## 5. Challenges Faced & Engineering Solutions
+## 5. Challenges Faced & Approaches Undertaken
 
 ### 1. ~103 ns Single-Cycle Critical Path (321 Logic Levels)
 * **Problem:** Post-implementation STA failed aggressively at 100 MHz (`10 ns`), with the top setup paths all clustering around `102.1 ns – 102.9 ns` across the 32-bit register-file writeback bus.
@@ -132,31 +132,7 @@ Before running implementation, the RTL was audited using static linting checks t
 
 ---
 
-## 6. Repository Structure
-
-```text
-.
-├── rtl/            # Synthesizable Verilog source files
-├── tb/             # Behavioral testbenches and test programs
-├── constraints/    # Artix-7 XDC clock and timing constraints
-├── reports/        # Exported Vivado post-implementation STA & utilization reports (.rpt)
-├── docs/           # Block diagram, waveforms, and Vivado summary screenshots
-├── .gitignore      # Excludes Vivado build artifacts (.runs, .cache, logs, checkpoints)
-└── README.md
-```
-
----
-
-## 7. How to Simulate & Synthesize (Vivado)
-
-1. Create a new RTL project in Xilinx Vivado targeting **`xc7a35tcpg236-1`**.
-2. Add all files from `rtl/` as Design Sources, `tb/` as Simulation Sources, and `constraints/` as Constraints.
-3. Run **Behavioral Simulation** to inspect instruction execution and register updates.
-4. Run **Synthesis** and **Implementation**, then open **Implemented Design → Report Timing Summary** and **Report Utilization** to reproduce the baseline metrics in `reports/`.
-
----
-
-## 8. Roadmap (v2.0 Architectural Upgrades)
+## 6. Roadmap (v2.0 Architectural Upgrades)
 
 * [ ] Replace combinational `DIV`/`REM` with a **multi-cycle iterative restoring/non-restoring divider FSM** (stalling only on divide instructions) to cut logic depth drastically.
 * [ ] Upgrade from single-cycle to a **5-stage pipelined RV32IM core** (`IF → ID → EX → MEM → WB`) with data forwarding and load-use hazard detection, targeting **50–100+ MHz** on Artix-7.
