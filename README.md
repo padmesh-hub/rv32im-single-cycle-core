@@ -59,8 +59,6 @@ Rather than stopping at behavioral simulation, this core was pushed through a co
 * Partitioned datapath and control logic into clean, hierarchical Verilog modules.
 * Verified instruction execution, control signals, branch/jump behavior, and register-file writeback via behavioral testbenches in Vivado Simulator.
 
-![Behavioral Simulation Waveform](docs/waveform.png)
-
 ### Step 2: RTL Linting & Synthesis Readiness
 Before running implementation, the RTL was audited using static linting checks to eliminate simulation-vs-synthesis mismatches:
 * Eliminated unintended inferred latches by assigning default values across all combinational `always @(*)` and `case` branches.
