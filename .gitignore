@@ -1,0 +1,17 @@
+# Vivado generated folders & logs
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+*.bin
+webtalk*
+.DS_Store
+Thumbs.db
