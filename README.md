@@ -30,7 +30,8 @@ Every instruction executes within a single clock cycle across modular RTL stages
    [ Next PC / Branch ] ◄────────────── [ Writeback Mux ] ◄────────── [ Data Memory ]
 ```
 
-![Processor Architecture Diagram](docs/architecture.png)
+<img width="1630" height="985" alt="Elaborated design" src="https://github.com/user-attachments/assets/9c07eb95-d557-4864-b3ea-880812bc066f" />
+
 
 ### Key Modules
 * **`topmodule_riscv_singlestage.v`** — Top-level interconnect binding fetch, decode/register file, execute, memory, and writeback paths.
