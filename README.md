@@ -110,25 +110,25 @@ Before running implementation, the RTL was audited using static linting checks t
 
 ## 5. Challenges Faced & Approaches Undertaken
 
-### 1. ~103 ns Single-Cycle Critical Path (321 Logic Levels)
+### i. ~103 ns Single-Cycle Critical Path (321 Logic Levels)
 * **Problem:** Post-implementation STA failed aggressively at 100 MHz (`10 ns`), with the top setup paths all clustering around `102.1 ns – 102.9 ns` across the 32-bit register-file writeback bus.
 * **Root Cause:** Textual STA profiling revealed a massive arithmetic cascade inside `alustage` (e.g., `285 CARRY4` blocks paired with `31 LUT3` muxes on `Path 10`). Synthesizing RV32M division and remainder (`/` and `%`) combinationally forces 32 cascaded subtract-and-compare stages into a single clock cycle, bottlenecking even fast instructions like `ADD` or `XOR`.
 * **Solution:** Quantified the exact logic-vs-route breakdown (`60.2%` logic / `39.8%` route), verified clean baseline timing closure at `105 ns` (`+1.872 ns` WNS) for v1.0 functional signoff, and targeted multi-cycle iterative `DIV`/`REM` separation as the primary v2.0 architectural upgrade.
 
-### 2. Flattened Hierarchy Obscuring RTL-to-Gate Traceability
+### ii. Flattened Hierarchy Obscuring RTL-to-Gate Traceability
 * **Problem:** In default post-implementation reports, cells inside `alustage` were merged and renamed after the destination register file (`alustage/regs_reg_r1_...`), making it difficult to tell which internal ALU operation caused the delay.
 * **Root Cause:** Vivado's default `-flatten_hierarchy rebuilt` directive dissolves sub-module walls to optimize across boundaries.
 * **Solution:** Adopted a two-pass workflow—running a fast synthesis-only debug pass with `-flatten_hierarchy none` (and temporary `(* dont_touch = "true" *)` probe wires where needed) to make the timing report print exact sub-block names, then restoring `rebuilt` for final optimized implementation.
 
-### 3. Navigating Massive Gate-Level Schematics During Timing Debug
+### iii. Navigating Massive Gate-Level Schematics During Timing Debug
 * **Problem:** Attempting to inspect a 321-level path visually in Vivado's Implemented Design schematic resulted in unreadable gate clutter and UI lag.
 * **Root Cause:** Gate-level schematics are suited for localized placement/clock checks, not deep unpipelined datapaths.
 * **Solution:** Switched to textual STA profiling (`Netlist Resources` module prefixes, chronological `Path (ns)` jumps, and primitive-count signatures) and exported full reports directly into `reports/`.
 
-### 4. [Add 1–2 Personal RTL / Linting / Simulation Bugs You Solved]
-* **Problem:** `[e.g., Register x0 got overwritten during writeback / Inferred latch in control unit / Branch target offset misaligned]`
-* **Root Cause:** `[Brief 1-line explanation of what caused it]`
-* **Solution:** `[Exact Verilog fix you implemented and verified in simulation]`
+### iv. Integrating a Single Register File Across `ofstage`, `branchunit`, and `ma` Unit Under Single-Cycle Timing Constraints
+- **Problem:** Connecting one unified 32×32-bit register file inside `ofstage` to simultaneously drive the ALU datapath, `branchunit` (branch comparisons and jump targets), and `ma` unit (store data and load writeback) introduced high operand fanout, writeback contention, and tight single-cycle timing pressure.
+- **Root Cause:** In a single-cycle core, operands must be read combinationally and broadcast in parallel to multiple functional units within the same clock period, while results from those units must converge back onto a single write port without creating combinational feedback loops, extra read-port overhead, or deep writeback mux delays.
+- **Approach Undertaken:** Implemented the register file in `ofstage` with strict **asynchronous dual-read / synchronous single-write** semantics (`x0` hardwired to zero) so Vivado maps it cleanly to distributed LUTRAM (`RAMD32`) rather than bulky flip-flop mux trees. Shared the two read buses cleanly across `alustage`, `branchunit`, and `ma` unit instead of adding extra read ports, and merged writeback sources (ALU result, `ma` unit load data, and `PC+4`) through a shallow writeback multiplexer latched strictly on the rising clock edge—preventing combinational loops while keeping single-cycle routing and setup timing controlled.
 
 ---
 
