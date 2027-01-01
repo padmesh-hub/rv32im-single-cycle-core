@@ -1,6 +1,6 @@
 # Single-Cycle RV32IM RISC-V Processor Core (Verilog | Artix-7)
 
-A synthesizable, single-cycle **32-bit RISC-V (RV32IM)** processor core implemented in Verilog HDL and verified through functional simulation, RTL linting, synthesis hierarchy analysis, and post-implementation Static Timing Analysis (STA) on a **Xilinx Artix-7 (`xc7a35tcpg236-1`)** FPGA using Vivado.
+Single-cycle RISC-V core in Verilog (subset of RV32IM), taken through synthesis, implementation and static timing analysis on Artix-7. Timing met at 105 ns, with the combinational divider as the critical path. Thorough verification is the next step; signed DIV/REM, MULH and LUI are known issues.
 
 ---
 
